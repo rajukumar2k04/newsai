@@ -31,8 +31,11 @@ public class NewsService {
             String content = (String) article.get("content");
             String source = ((Map<String, Object>) article.get("source")).get("name").toString();
 
-            String summary = LLMService.summarize(content);
-            String bias = LLMService.detectBias(content);
+            String summary = llmService.summarize(content);
+String biasAnalysis = llmService.detectBias(content);
+
+news.setSummary(summary != null ? summary : "Summary not available");
+news.setBiasAnalysis(biasAnalysis != null ? biasAnalysis : "Bias analysis not available");
 
             ProcessedArticle processed = new ProcessedArticle();
             processed.setTitle(title);
